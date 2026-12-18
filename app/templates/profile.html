@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | CareerConnect{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <div>
+                            <h2 class="mb-1">My Profile</h2>
+                            <p class="text-secondary mb-0">Your CareerConnect account details</p>
+                        </div>
+                        <span class="badge text-bg-primary">{{ user.role|title }}</span>
+                    </div>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 py-2">Full name</dt>
+                        <dd class="col-sm-8 py-2">{{ user.name }}</dd>
+                        <dt class="col-sm-4 py-2">Email address</dt>
+                        <dd class="col-sm-8 py-2">{{ user.email }}</dd>
+                        <dt class="col-sm-4 py-2">Account type</dt>
+                        <dd class="col-sm-8 py-2">{{ user.role|title }}</dd>
+                    </dl>
+                    <a href="{{ url_for('auth.dashboard') }}" class="btn btn-primary mt-4">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

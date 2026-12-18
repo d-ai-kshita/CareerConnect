@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+{% block title %}Edit Job | CareerConnect{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card" style="max-width:650px;">
+        <h2>Edit Job Listing</h2>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Job Title</label>
+                <input name="title" class="form-control"
+                       value="{{ job.title }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Company</label>
+                <input name="company" class="form-control"
+                       value="{{ job.company or '' }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control"
+                          rows="5" required>{{ job.description }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <input type="number" name="salary" class="form-control"
+                       min="0" step="0.01"
+                       value="{{ job.salary or '' }}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input name="location" class="form-control"
+                       value="{{ job.location }}" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Category</label>
+                <input name="category" class="form-control"
+                       value="{{ job.category }}" required>
+            </div>
+
+            <button class="btn btn-primary w-100">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

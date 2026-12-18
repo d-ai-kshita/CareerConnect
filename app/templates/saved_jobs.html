@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Saved Jobs</h2>
+
+        <a href="{{ url_for('jobs.index') }}"
+           class="btn btn-outline-primary">
+            Browse Jobs
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="row">
+
+        {% for job in jobs %}
+
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ job.title }}
+                    </h5>
+
+                    <p class="text-muted mb-2">
+                        {{ job.company or "Company not specified" }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ job.location }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ job.category }}
+                    </p>
+
+                    <a href="{{ url_for('jobs.job_details', job_id=job.id) }}"
+                       class="btn btn-primary btn-sm">
+                        View Details
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('jobs.remove_saved_job', job_id=job.id) }}"
+                          class="mt-2">
+
+                        <button type="submit"
+                                class="btn btn-outline-danger btn-sm">
+                            Remove Saved Job
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="col-12">
+            <div class="alert alert-info">
+                You haven't saved any jobs yet.
+                Browse available opportunities and save the ones you like!
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | CareerConnect{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create Your Account</h2>
+        <p>Join CareerConnect and explore new opportunities.</p>
+
+        <form method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="name" class="form-control"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control"
+                       placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control"
+                       placeholder="Minimum 8 characters" minlength="8" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Register As</label>
+                <select name="role" class="form-select" required>
+                    <option value="">Select account type</option>
+                    <option value="seeker">Job Seeker</option>
+                    <option value="employer">Employer</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="mt-4 text-center">
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Login here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

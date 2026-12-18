@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manage Applicants | CareerConnect{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Manage Applicants</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-striped align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Email</th>
+                            <th>Job</th>
+                            <th>Resume</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>{{ application.applicant_name }}</td>
+
+                            <td>{{ application.applicant_email }}</td>
+
+                            <td>{{ application.title }}</td>
+
+                            <td>
+                                {% if application.resume %}
+                                    <a href="{{ url_for(
+                                        'jobs.download_resume',
+                                        application_id=application.id
+                                    ) }}"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Download PDF
+                                    </a>
+                                {% else %}
+                                    <span class="text-muted">
+                                        No resume
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    {{ application.status }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                        'jobs.update_application_status',
+                                        application_id=application.id
+                                      ) }}">
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2">
+
+                                        {% for status in [
+                                            'Applied',
+                                            'Shortlisted',
+                                            'Accepted',
+                                            'Rejected'
+                                        ] %}
+
+                                            <option value="{{ status }}"
+                                                {% if application.status == status %}
+                                                    selected
+                                                {% endif %}>
+                                                {{ status }}
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                No applications received yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

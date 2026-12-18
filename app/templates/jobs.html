@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block title %}Find Jobs | CareerConnect{% endblock %}
+
+{% block content %}
+
+<div class="text-center py-5">
+    <h1 class="display-4 fw-bold">Find Your Dream Job</h1>
+    <p class="lead text-secondary">
+        Discover opportunities and build your future.
+    </p>
+</div>
+
+<!-- Job Search -->
+<form method="GET"
+      action="{{ url_for('jobs.index') }}"
+      class="card border-0 shadow-sm p-3 mb-4">
+
+    <div class="row g-2">
+
+        <div class="col-md-4">
+            <input name="keyword"
+                   class="form-control"
+                   placeholder="Job title or company"
+                   value="{{ request.args.get('keyword', '') }}">
+        </div>
+
+        <div class="col-md-3">
+            <input name="location"
+                   class="form-control"
+                   placeholder="Location"
+                   value="{{ request.args.get('location', '') }}">
+        </div>
+
+        <div class="col-md-3">
+            <input name="category"
+                   class="form-control"
+                   placeholder="Category"
+                   value="{{ request.args.get('category', '') }}">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+
+    </div>
+</form>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<!-- Available Jobs -->
+<h3 class="mb-4">Available Opportunities</h3>
+
+<div class="row g-4">
+
+    {% for job in jobs %}
+
+    <div class="col-md-6 col-lg-4">
+
+        <div class="card h-100 border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold">{{ job.title }}</h5>
+
+                <p class="text-secondary mb-2">
+                    {{ job.company or "Company" }}
+                </p>
+
+                <p class="mb-2">
+                    <i class="bi bi-geo-alt"></i>
+                    {{ job.location }}
+                </p>
+
+                <p class="mb-3">
+                    <span class="badge bg-light text-dark">
+                        {{ job.category }}
+                    </span>
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a href="{{ url_for('jobs.job_details', job_id=job.id) }}"
+                       class="btn btn-outline-primary btn-sm">
+                        View Details
+                    </a>
+
+                    {% if current_user.is_authenticated
+                          and current_user.role == 'seeker' %}
+
+                        <form method="POST"
+                              action="{{ url_for('jobs.save_job', job_id=job.id) }}">
+
+                            <button type="submit"
+                                    class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-bookmark"></i>
+                                Save Job
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="col-12 text-center py-5">
+        <p class="text-secondary">
+            No matching jobs found. Try another search.
+        </p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

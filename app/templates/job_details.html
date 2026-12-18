@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} | CareerConnect{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
+
+            <h2 class="fw-bold">{{ job.title }}</h2>
+
+            <h5 class="text-primary mt-2">
+                {{ job.company or "Company not specified" }}
+            </h5>
+
+            <hr>
+
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Category:</strong> {{ job.category }}</p>
+
+            <p>
+                <strong>Salary:</strong>
+                {% if job.salary %}
+                    {{ "%.2f"|format(job.salary) }}
+                {% else %}
+                    Not specified
+                {% endif %}
+            </p>
+
+            <h5 class="mt-4">Job Description</h5>
+
+            <p style="white-space: pre-line;">
+                {{ job.description }}
+            </p>
+
+            <hr>
+
+            {% if current_user.is_authenticated
+                  and current_user.role == "seeker" %}
+
+                <h5 class="mb-3">Apply for this Job</h5>
+
+                <form method="POST"
+                      action="{{ url_for('jobs.apply_job', job_id=job.id) }}"
+                      enctype="multipart/form-data">
+
+                    <div class="mb-3">
+
+                        <label for="resume" class="form-label">
+                            Upload Your Resume (PDF)
+                        </label>
+
+                        <input type="file"
+                               class="form-control"
+                               id="resume"
+                               name="resume"
+                               accept=".pdf,application/pdf"
+                               required>
+
+                        <div class="form-text">
+                            PDF format only. Maximum file size: 5 MB.
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit Application
+                    </button>
+
+                </form>
+
+            {% elif not current_user.is_authenticated %}
+
+                <p>
+                    Please
+                    <a href="{{ url_for('auth.login') }}">log in</a>
+                    as a job seeker to apply.
+                </p>
+
+            {% endif %}
+
+            <a href="{{ url_for('jobs.index') }}"
+               class="btn btn-outline-secondary mt-3">
+                Back to Jobs
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="py-4">
+    <h2>Welcome, {{ current_user.name }}!</h2>
+    <p class="text-secondary">Manage your recruitment activities.</p>
+
+    <a href="{{ url_for('jobs.create_job') }}"
+       class="btn btn-primary">+ Post a New Job</a>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <h4>My Job Listings</h4>
+
+    {% if jobs %}
+    <div class="table-responsive mt-3">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Category</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ job.title }}</td>
+                    <td>{{ job.company or "N/A" }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.category }}</td>
+                    <td>
+                        <a href="{{ url_for('jobs.edit_job', job_id=job.id) }}"
+                           class="btn btn-sm btn-outline-primary">Edit</a>
+
+                        <form method="POST"
+                              action="{{ url_for('jobs.delete_job', job_id=job.id) }}"
+                              style="display:inline;"
+                              onsubmit="return confirm('Delete this job?');">
+                            <button class="btn btn-sm btn-outline-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-secondary mt-3">No jobs posted yet.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

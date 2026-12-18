@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>Admin Dashboard 👋</h1>
+    <p class="text-muted">Manage CareerConnect platform activities.</p>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 shadow-sm">
+                <h5>Total Users</h5>
+                <h2>{{ total_users }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 shadow-sm">
+                <h5>Job Seekers</h5>
+                <h2>{{ total_seekers }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 shadow-sm">
+                <h5>Employers</h5>
+                <h2>{{ total_employers }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card p-4 shadow-sm">
+                <h5>Total Jobs</h5>
+                <h2>{{ total_jobs }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card p-4 shadow-sm">
+                <h5>Total Applications</h5>
+                <h2>{{ total_applications }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm p-4 mt-4">
+
+        <h3>Recent Registered Users</h3>
+
+        <div class="table-responsive mt-3">
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Registered On</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in recent_users %}
+                    <tr>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.role|title }}</td>
+                        <td>{{ user.created_at }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No users registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <div class="mt-4 mb-5">
+
+        <a href="{{ url_for('admin.users') }}"
+           class="btn btn-primary me-2">
+            Manage Users
+        </a>
+
+        <a href="{{ url_for('admin.jobs') }}"
+           class="btn btn-success me-2">
+            Manage Jobs
+        </a>
+
+        <a href="{{ url_for('admin.applications') }}"
+           class="btn btn-dark">
+            View Applications
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

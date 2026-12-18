@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}All Applications | CareerConnect{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Application Management</h2>
+    <p class="text-secondary">
+        Monitor all applications submitted on CareerConnect.
+    </p>
+
+    <a href="{{ url_for('admin.dashboard') }}"
+       class="btn btn-outline-primary mb-4">
+        Back to Dashboard
+    </a>
+
+    <div class="card border-0 shadow-sm p-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Email</th>
+                        <th>Job Position</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for application in applications %}
+
+                    <tr>
+                        <td>{{ application.applicant_name }}</td>
+                        <td>{{ application.applicant_email }}</td>
+                        <td>{{ application.job_title }}</td>
+                        <td>{{ application.company or "N/A" }}</td>
+                        <td>
+                            <span class="badge bg-primary">
+                                {{ application.status }}
+                            </span>
+                        </td>
+                        <td>{{ application.applied_at }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No applications found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
