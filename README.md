@@ -6,6 +6,23 @@ A web-based job portal built using **Python, Flask, SQLite, HTML, CSS, and Boots
 
 CareerConnect provides separate functionalities for job seekers, employers, and administrators. It aims to simplify the recruitment process by bringing job listings, applications, and user management together in one application.
 
+## Application Screenshots
+
+### 1. Homepage
+![CareerConnect Homepage](screenshots/homepage.png)
+
+### 2. Job Details
+![Job Details](screenshots/job-details.png)
+
+### 3. Employer Dashboard
+![Employer Dashboard](screenshots/employer-dashboard.png)
+
+### 4. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+### 5. Application Management
+![Application Management](screenshots/applications.png)
+
 ## Features
 
 ### Job Seekers
