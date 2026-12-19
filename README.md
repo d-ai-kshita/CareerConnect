@@ -1,3 +1,7 @@
+## Live Demo
+
+[Visit CareerConnect](https://dikshitadutta21.pythonanywhere.com)
+
 # CareerConnect – Job Portal
 
 A web-based job portal built using **Python, Flask, SQLite, HTML, CSS, and Bootstrap**. CareerConnect connects job seekers with employers through a simple platform where users can explore opportunities, apply for jobs, and manage applications.
